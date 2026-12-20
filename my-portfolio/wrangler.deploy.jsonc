@@ -4,11 +4,11 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "son-dev",
-	"main": ".cloudflare/output/v1/workers/default/bundle/index.js",
+	"main": ".deploy/bundle/index.js",
 	"compatibility_date": "2026-12-16",
 	"compatibility_flags": ["nodejs_compat"],
 	"assets": {
-		"directory": ".cloudflare/output/v1/workers/default/assets",
+		"directory": ".deploy/assets",
 		"binding": "ASSETS"
 	}
 }

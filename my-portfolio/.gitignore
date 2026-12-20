@@ -6,6 +6,7 @@ node_modules
 .netlify
 .wrangler
 .cloudflare
+.deploy
 /.svelte-kit
 /build
 

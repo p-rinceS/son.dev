@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { initTheme, theme, toggleTheme } from '#lib/theme.svelte.ts';
+	import { startTracking, trackTab } from '#lib/track.ts';
 	import AboutMe from '#lib/components/AboutMe.svelte';
 	import Coursework from '#lib/components/Coursework.svelte';
 	import StockChart from '#lib/components/StockChart.svelte';
@@ -40,8 +41,13 @@
 
 	let active = $state<Tab>('work');
 
+	// Visit stats for /stats: the first view here, then each tab switch.
+	onMount(() => startTracking(active));
+
 	function select(tab: Tab) {
+		if (tab === active) return;
 		active = tab;
+		trackTab(tab);
 	}
 
 	// While a tab fades out, take it out of the layout so only the incoming tab

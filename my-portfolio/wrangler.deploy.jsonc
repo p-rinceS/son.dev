@@ -7,6 +7,9 @@
 	"main": ".deploy/bundle/index.js",
 	"compatibility_date": "2026-12-16",
 	"compatibility_flags": ["nodejs_compat"],
+	// The visit log for /stats. With no database_id, the first deploy creates
+	// the database on your account, and later deploys keep using it.
+	"d1_databases": [{ "binding": "DB", "database_name": "son-dev-stats" }],
 	"assets": {
 		"directory": ".deploy/assets",
 		"binding": "ASSETS"

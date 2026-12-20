@@ -1,0 +1,28 @@
+/* Colors and font match jamiedavenport.me: off-white background, zinc text, Inter. */
+:root {
+	--bg: #fdfdfc;
+	--text: #27272a; /* zinc-800 */
+	--text-strong: #09090b; /* zinc-950 */
+	--text-body: #52525b; /* zinc-600, paragraph text */
+	--text-muted: #71717a; /* zinc-500 */
+	--hover-bg: rgba(9, 9, 11, 0.05);
+	--border: rgba(9, 9, 11, 0.15);
+	font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+	color: var(--text);
+	background: var(--bg);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	min-height: 100dvh;
+	background: var(--bg);
+}

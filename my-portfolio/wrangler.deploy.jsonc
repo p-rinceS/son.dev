@@ -1,0 +1,14 @@
+// Deploys the Worker that `npm run build` writes to .cloudflare/output.
+// `npm run deploy` uploads it. Not named wrangler.jsonc: the Cloudflare Vite
+// plugin refuses to build when that file exists.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "son-dev",
+	"main": ".cloudflare/output/v1/workers/default/bundle/index.js",
+	"compatibility_date": "2026-12-16",
+	"compatibility_flags": ["nodejs_compat"],
+	"assets": {
+		"directory": ".cloudflare/output/v1/workers/default/assets",
+		"binding": "ASSETS"
+	}
+}

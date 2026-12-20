@@ -15,7 +15,8 @@ export default defineConfig({
 
 			// Builds a Cloudflare Worker: `npm run build` writes it to
 			// .cloudflare/output, and /api/stock runs inside the Worker.
-			// `npm run preview` runs it locally; `npx cf deploy` ships it.
+			// `npm run preview` runs it locally; `npm run deploy` ships it
+			// (settings in wrangler.deploy.jsonc).
 			adapter: adapter()
 		})
 	]

@@ -2,7 +2,6 @@
 
 export const profile = {
 	name: 'Prince Sonani',
-	// Chat bubble beside your name: types out one quip at a time, 10 seconds each, on repeat.
 	quips: [
 		'make it work, then make it good',
 		"i build things the way i'd want them built for me.",
@@ -45,6 +44,11 @@ export const hobbies: Hobby[] = [
 		name: 'Homelabs',
 		description:
 			"I started my home server journey in 2026. I bought a Synology NAS and turned my old Dell XPS into a full-fledged media server (iykyk) with Jellyfin. I also set up Pi-hole, Immich for photo backups, my own game servers for playing with friends, and Tailscale so I can reach it all remotely. The setup is janky, but it does everything I need right now, and I'm always looking for more to do with it. This site is hosted on it too :) "
+	},
+	{
+		name: 'pc building',
+		description:
+			""
 	}
 ];
 

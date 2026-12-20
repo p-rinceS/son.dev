@@ -1,22 +1,66 @@
-/**
- * Everything the portfolio shows lives here. Edit this file to change the
- * content; the page and components only handle layout.
- */
+
 
 export const profile = {
 	name: 'Prince Sonani',
-	// Short line shown beside your photo.
-	quip: 'Building things that make hard problems feel simple.',
+	// Chat bubble beside your name: types out one quip at a time, 10 seconds each, on repeat.
+	quips: [
+		'make it work, then make it good',
+		"i build things the way i'd want them built for me.",
+		'graduated uic class of 2025 ✌️'
+	],
 	links: [
 		{ label: 'GitHub', href: 'https://github.com/p-rinceS' },
 		{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/psonani' }
 	]
 };
 
-/** Home tab: each string is a paragraph. */
 export const bio: string[] = [
-	"I'm Prince, a software engineer. Write a sentence or two here about what you work on and what you care about.",
-	'Add a second paragraph about side projects, interests, or what you are looking for next.'
+	"im prince, 24 y/o software engineer",
+	"computers used to feel like magic. as more and more software ships, faster than ever before, the bar for genuine care and craft is often forgotten in the search for velocity.",
+];
+
+export type Hobby = { name: string; description: string };
+
+export const hobbies: Hobby[] = [
+	{
+		name: 'Weight Lifting',
+		description:
+			"I started lifting freshman year of college after a friend introduced me to it, and in October 2025 I started taking it more seriously. Now it's hard to start my day without going to the gym. Leg days are my favorite."
+	},
+	{
+		name: 'Combat Sports',
+		description:
+			'I follow the UFC, pro boxing and wrestling. My favorite UFC fighter is Israel Adesanya.'
+	},
+	{
+		name: 'Animes',
+		description: ""
+	},
+	{
+		name: 'movies',
+		description:
+			""
+	},
+	{
+		name: 'Homelabs',
+		description:
+			"I started my home server journey in 2026. I bought a Synology NAS and turned my old Dell XPS into a full-fledged media server (iykyk) with Jellyfin. I also set up Pi-hole, Immich for photo backups, my own game servers for playing with friends, and Tailscale so I can reach it all remotely. The setup is janky, but it does everything I need right now, and I'm always looking for more to do with it. This site is hosted on it too :) "
+	}
+];
+
+export type Artist = { name: string; image?: string };
+
+/**
+ * About me tab, "Music" section: one card per artist. Photos live in
+ * static/artists; an artist without `image` shows their first letter instead.
+ */
+export const music: Artist[] = [
+	{ name: 'Joey Bada$$', image: '/artists/joey-badass.webp' },
+	{ name: 'GRAHAM', image: '/artists/graham.webp' },
+	{ name: 'Kendrick Lamar', image: '/artists/kendrick-lamar.webp' },
+	{ name: 'Baby Keem', image: '/artists/baby-keem.webp' },
+	{ name: 'J. Cole', image: '/artists/j-cole.webp' },
+	{ name: 'Lithe', image: '/artists/lithe.webp' }
 ];
 
 export type Job = {

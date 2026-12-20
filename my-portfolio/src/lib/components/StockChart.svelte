@@ -1,18 +1,35 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import type uPlot from 'uplot';
 	import 'uplot/dist/uPlot.min.css';
 	import { RANGES, type StockPoint, type StockRange, type StockResponse } from '#lib/stock.ts';
+	import { theme } from '#lib/theme.svelte.ts';
 
 	const REFRESH_MS = 60_000;
 	const HEIGHT = 200;
-
-	// Motorola Solutions brand blue (--dark-blue on motorolasolutions.com).
-	// The chart draws on a canvas, so it needs real color values, not CSS variables.
-	const ACCENT = '#005eb8';
-	const MUTED = '#71717a';
-	const GRID = 'rgba(9, 9, 11, 0.06)';
 	const FONT = '11px "Inter Variable", ui-sans-serif, system-ui, sans-serif';
+
+	// The chart draws on a canvas, so it needs real color values, not CSS variables.
+	// Light uses Motorola Solutions' dark blue (#005eb8); dark uses their light
+	// blue (#00a3e0), which stands out better on a dark card.
+	const PALETTES = {
+		light: {
+			accent: '#005eb8',
+			fillTop: 'rgba(0, 94, 184, 0.14)',
+			fillBottom: 'rgba(0, 94, 184, 0)',
+			muted: '#71717a',
+			grid: 'rgba(9, 9, 11, 0.06)',
+			surface: '#ffffff'
+		},
+		dark: {
+			accent: '#00a3e0',
+			fillTop: 'rgba(0, 163, 224, 0.2)',
+			fillBottom: 'rgba(0, 163, 224, 0)',
+			muted: '#8e8e97',
+			grid: 'rgba(255, 255, 255, 0.07)',
+			surface: '#141416'
+		}
+	};
 
 	let container: HTMLDivElement;
 	let range = $state<StockRange>('max');
@@ -25,6 +42,13 @@
 
 	// Set in onMount; switches the chart to another range.
 	let show: (r: StockRange) => void = () => {};
+	// Set in onMount; redraws the chart in the current theme's colors.
+	let redraw: () => void = () => {};
+
+	$effect(() => {
+		void theme.dark; // re-run whenever the theme flips
+		untrack(() => redraw());
+	});
 
 	const phrase = $derived(RANGES.find((r) => r.id === range)?.phrase ?? '');
 
@@ -75,6 +99,7 @@
 
 	onMount(() => {
 		let chart: uPlot | null = null;
+		let UPlotClass: typeof uPlot | null = null;
 		let current: StockResponse | null = null;
 		let disposed = false;
 		const cache = new Map<StockRange, { at: number; data: StockResponse }>();
@@ -104,6 +129,7 @@
 		}
 
 		function build(UPlot: typeof uPlot, d: StockResponse) {
+			const c = theme.dark ? PALETTES.dark : PALETTES.light;
 			const opts: uPlot.Options = {
 				width: container.clientWidth,
 				height: HEIGHT,
@@ -113,12 +139,12 @@
 				cursor: {
 					y: false,
 					drag: { x: false, y: false, setScale: false },
-					points: { size: 8, width: 2, fill: ACCENT, stroke: '#ffffff' }
+					points: { size: 8, width: 2, fill: c.accent, stroke: c.surface }
 				},
 				scales: { x: { time: false } },
 				axes: [
 					{
-						stroke: MUTED,
+						stroke: c.muted,
 						font: FONT,
 						grid: { show: false },
 						ticks: { show: false },
@@ -128,10 +154,10 @@
 					},
 					{
 						side: 1,
-						stroke: MUTED,
+						stroke: c.muted,
 						font: FONT,
 						size: 56,
-						grid: { stroke: GRID, width: 1 },
+						grid: { stroke: c.grid, width: 1 },
 						ticks: { show: false },
 						values: (_u, vals) => vals.map((v) => `$${Math.round(v)}`)
 					}
@@ -139,14 +165,14 @@
 				series: [
 					{},
 					{
-						stroke: ACCENT,
+						stroke: c.accent,
 						width: 2,
 						points: { show: false },
-						// Soft fade under the line, ~14% blue at the top to nothing at the bottom.
+						// Soft blue fade under the line, fading to nothing at the bottom.
 						fill: (u) => {
 							const g = u.ctx.createLinearGradient(0, u.bbox.top, 0, u.bbox.top + u.bbox.height);
-							g.addColorStop(0, 'rgba(0, 94, 184, 0.14)');
-							g.addColorStop(1, 'rgba(0, 94, 184, 0)');
+							g.addColorStop(0, c.fillTop);
+							g.addColorStop(1, c.fillBottom);
 							return g;
 						}
 					}
@@ -186,9 +212,9 @@
 					chart.setData(toColumns(d.points));
 				} else {
 					// uPlot touches `window` when loaded, so load it only in the browser.
-					const { default: UPlot } = await import('uplot');
+					UPlotClass ??= (await import('uplot')).default;
 					if (disposed) return;
-					build(UPlot, d);
+					build(UPlotClass, d);
 				}
 				data = d;
 				failed = false;
@@ -204,6 +230,14 @@
 			range = r;
 			hovered = null;
 			load(r);
+		};
+
+		// uPlot can't change colors in place, so rebuild it with the same data.
+		redraw = () => {
+			if (!chart || !current || !UPlotClass) return;
+			chart.destroy();
+			chart = null;
+			build(UPlotClass, current);
 		};
 
 		const resize = new ResizeObserver(() => {
@@ -298,7 +332,7 @@
 		margin: 0;
 		border: 1px solid var(--border);
 		border-radius: 12px;
-		background: #fff;
+		background: var(--surface);
 		overflow: hidden;
 	}
 
@@ -431,12 +465,12 @@
 
 	/* Gain or loss over the selected range; the +/− sign carries it too. */
 	.up {
-		color: #15803d;
+		color: var(--up);
 		font-weight: 500;
 	}
 
 	.down {
-		color: #b91c1c;
+		color: var(--down);
 		font-weight: 500;
 	}
 
@@ -458,7 +492,7 @@
 
 	/* uPlot's hover hairline. */
 	.chart :global(.u-cursor-x) {
-		border-right: 1px solid #a1a1aa;
+		border-right: 1px solid var(--hairline);
 	}
 
 	.sr-only {

@@ -84,7 +84,7 @@
 	.card {
 		border: 1px solid var(--border);
 		border-radius: 12px;
-		background: #fff;
+		background: var(--surface);
 		overflow: hidden;
 	}
 

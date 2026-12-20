@@ -1,17 +1,38 @@
-/* Colors and font match jamiedavenport.me: off-white background, zinc text, Inter. */
+/* Colors and font match jamiedavenport.me: off-white background, zinc text, Inter.
+   Dark mode swaps these values when <html data-theme="dark"> is set. */
 :root {
 	--bg: #fdfdfc;
+	--surface: #ffffff; /* cards */
 	--text: #27272a; /* zinc-800 */
 	--text-strong: #09090b; /* zinc-950 */
 	--text-body: #52525b; /* zinc-600, paragraph text */
 	--text-muted: #71717a; /* zinc-500 */
 	--hover-bg: rgba(9, 9, 11, 0.05);
 	--border: rgba(9, 9, 11, 0.15);
+	--up: #15803d; /* stock gain */
+	--down: #b91c1c; /* stock loss */
+	--hairline: #a1a1aa; /* chart hover line */
+	color-scheme: light;
 	font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 	color: var(--text);
 	background: var(--bg);
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme='dark'] {
+	--bg: #0b0b0c;
+	--surface: #141416;
+	--text: #d4d4d8; /* zinc-300 */
+	--text-strong: #fafafa; /* zinc-50 */
+	--text-body: #a1a1aa; /* zinc-400 */
+	--text-muted: #8e8e97;
+	--hover-bg: rgba(255, 255, 255, 0.07);
+	--border: rgba(255, 255, 255, 0.12);
+	--up: #4ade80;
+	--down: #f87171;
+	--hairline: #52525b;
+	color-scheme: dark;
 }
 
 *,
